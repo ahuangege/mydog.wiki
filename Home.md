@@ -52,12 +52,12 @@ app.route("chat", function (app: Application, session: Session, serverType: stri
     cb(session.get("chatServerId"));
 });
 ```
-* 开发者rpc调用。<br>
+* 开发者rpc调用。
 1、toServer()形式
 ```
 app.rpc.toServer("chat-server-1").chat....
 ```
-"chat-server-1"即服务器的id，当为"*"时，为发送给所有该类服务器。（注意，此时回调接收的数据结构有所改变）
+"chat-server-1"即服务器的id，当为"*"时，为发送给所有该类服务器（注意，此时回调接收的数据结构有所改变）。
 
 2、route()形式
 ```
