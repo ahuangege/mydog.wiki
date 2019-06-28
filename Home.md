@@ -53,6 +53,8 @@ app.route("chat", function (app: Application, session: Session, serverType: stri
 });
 ```
 * 开发者rpc调用。
+<br>
+
 1、toServer()形式
 ```
 app.rpc.toServer("chat-server-1").chat....
