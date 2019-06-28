@@ -18,7 +18,7 @@ master服务器（即master.ts）读取配置文件，启动所配置的服务�
 
 ### 项目目录结构
 
-[目录图](images/struct.png)
+![](images/struct.png)
 
 * 基本配置文件在config/sys目录下。master.ts为master服务器端口配置，servers.ts为开发者自定义的服务器配置，route.ts为通信消息列表。
 * servers 目录为通信消息入口。如 chat 表示聊天服务器，handler目录下接收客户端消息，remote目录下接收服务器之间的rpc调用消息。客户端发送"chat.chatMain.send"消息，服务器将会在chat/handler目录下chatMain.ts中的send方法处收到消息。开发者调用 app.rpc.toServer("chat-server-1").chat.chatRemote.leaveRoom()，将会在chat/remote目录下的chatRemote.ts文件里的leaveRoom方法中收到消息。rpc调用如果传入了回调，则接收处必须调用回调，否则会触发超时。
