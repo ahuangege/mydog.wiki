@@ -18,7 +18,7 @@ master服务器（即master.ts）读取配置文件，启动所配置的服务�
 
 ### 项目目录结构
 
-![](images/struct.png)
+[](images/struct.png)
 
 * 基本配置文件在config/sys目录下。master.ts为master服务器端口配置，servers.ts为开发者自定义的服务器配置，route.ts为通信消息列表。
 * servers 目录为通信消息入口。如 chat 表示聊天服务器，handler目录下接收客户端消息，remote目录下接收服务器之间的rpc调用消息。客户端发送"chat.chatMain.send"消息，服务器将会在chat/handler目录下chatMain.ts中的send方法处收到消息。开发者调用 app.rpc("chat-server-1").chat.chatRemote.leaveRoom()，将会在chat/remote目录下的chatRemote.ts文件里的leaveRoom方法中收到消息。rpc调用如果传入了回调，则接收处必须调用回调，否则会触发超时。
@@ -52,10 +52,9 @@ app.setConfig("encodeDecode", { "protoDecode": protoDecode, "protoEncode": proto
 app.route("chat", function (app: Application, session: Session, serverType: string, cb: (serverId: string)=>void) {
     cb(session.get("chatServerId"));
 });
+<br>
 ```
 * 开发者rpc调用。
-<br>
-
 ```
 app.rpc("chat-server-1").chat....
 ```
@@ -66,32 +65,46 @@ app.rpc("chat-server-1").chat....
 session中存着两个重要字段，uid和sid，sid是前端服务器的名字，uid是socket连接绑定的唯一标识，服务器推送消息时，依据这两个字段。前端服务器中调用bind方法，绑定唯一uid，session中可通过set和get方法存储自定义信息。后端服务器中的session是前端服务器在每次转发消息时对前端session的复制，后端自定义存储后必须调用apply方法，才能转存到前端服务器。
 
 ### mydog命令行
+在当前目录初始化示例项目
 ```
 mydog init
 ```
-在当前目录初始化示例项目
 <br>
-
+以development环境启动所有服务器。
 ```
 mydog start
 ```
-以development环境启动所有服务器。可选参数如下：
+
+可选参数如下：
 ```
 mydog start -d -e env id1 id2
 ```
 -d表示后台运行，-e env为设置环境，即选用server.ts里对应配置。id1 id2表示启动的服务器id，不传则全部启动。
 <br>
+mydog 监控控制台。 -h为master服务器host,-p为master服务器端口号,-t为密钥, -i为监控数据间隔。
+
 ```
 mydog list -h host -p port -t cliToken -i 5
 ```
-mydog 监控控制台。 -h为master服务器host,-p为master服务器端口号,-t为密钥, -i为监控数据间隔。开发者可自定义数据，如下
+
+开发者可自定义数据，如下
 ```
 app.on_mydoglist(() => {
     return [{ "title": "cpu(%)", "value": getCpuUsage() }];
 });
-
 ```
-
+![](images/mydoglist.png)
+<br>
+```
+mydog stop -h host -p port -t cliToken
+```
+关闭所有服务器。
+<br>
+```
+mydog remove -h host -p port -t cliToken id1 id2
+```
+关闭 id1和id2服务器
+<br>
 结语
 -------
 * 欢迎使用mydog
