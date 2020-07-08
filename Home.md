@@ -29,19 +29,19 @@ master服务器（即master.ts）读取配置文件，启动所配置的服务�
 
 * 客户端直连socket
 ```
-app.setConnectorConfig({ "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024 })
+app.setConfig("connector", { "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024 })
 ```
 此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws和tcp两种，默认tcp。开发者可替换为自己的socket。）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。
 
 * 服务器rpc调用
 ```
- app.setRpcConfig({"timeout": 5, "maxLen": 10 * 1024 * 1024})
+ app.setConfig("rpc", {"timeout": 5, "maxLen": 10 * 1024 * 1024, "interval": 20})
 ```
-此配置针对port。timeout为rpc超时时间。maxLen为单个消息包最大长度。
+此配置针对port。timeout为rpc超时时间。maxLen为单个消息包最大长度。interval为消息发送频率（毫秒），高于10则启用，默认不开启即立即发送。
 
 * 编码解码
 ```
-app.setEncodeDecodeConfig({ "protoDecode": protoDecode, "protoEncode": protoEncode, "msgDecode": msgDecode, "msgEncode": msgEncode })。
+app.setConfig("encodeDecode", { "protoDecode": protoDecode, "protoEncode": protoEncode, "msgDecode": msgDecode, "msgEncode": msgEncode })。
 ```
 此配置是服务器与客户端的通信协议及编解码协议。客户端单个消息包到达后，会调用protoDecode函数，此函数返回cmdId（整数类型）和msg(Buffer类型)两个参数，其中cmdId为消息序号（即在route.ts中的数组下标），如果此消息是前端服的，则调用msgDecode，并执行对应消息接口。如果此消息是后端服的，则拷贝session一起编码后转发至对应后端服，到达后再调用msgDecode，并执行对应消息接口。当服务器发送消息给客户端时，会调用protoEncode函数进行编码。
 
@@ -65,6 +65,32 @@ app.rpc("chat-server-1").chat....
 
 session中存着两个重要字段，uid和sid，sid是前端服务器的名字，uid是socket连接绑定的唯一标识，服务器推送消息时，依据这两个字段。前端服务器中调用bind方法，绑定唯一uid，session中可通过set和get方法存储自定义信息。后端服务器中的session是前端服务器在每次转发消息时对前端session的复制，后端自定义存储后必须调用apply方法，才能转存到前端服务器。
 
+### mydog命令行
+```
+mydog init
+```
+在当前目录初始化示例项目
+<br>
+
+```
+mydog start
+```
+以development环境启动所有服务器。可选参数如下：
+```
+mydog start -d -e env id1 id2
+```
+-d表示后台运行，-e env为设置环境，即选用server.ts里对应配置。id1 id2表示启动的服务器id，不传则全部启动。
+<br>
+```
+mydog list -h host -p port -t cliToken -i 5
+```
+mydog 监控控制台。 -h为master服务器host,-p为master服务器端口号,-t为密钥, -i为监控数据间隔。开发者可自定义数据，如下
+```
+app.on_mydoglist(() => {
+    return [{ "title": "cpu(%)", "value": getCpuUsage() }];
+});
+
+```
 
 结语
 -------
