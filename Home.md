@@ -92,3 +92,5 @@ mydog remove -h host -p port -t cliToken id1 id2
 ```
 关闭 id1和id2服务器
 
+### 源码分析，api讲解
+[传送门](https://www.bilibili.com/video/BV1ny4y1y7XH/)
