@@ -102,4 +102,5 @@ mydog removeT serverType1 [serverType2 ...]
 ### 其他
 1、[mydog源码视频讲解](https://www.bilibili.com/video/BV1ny4y1y7XH/)  
 2、[聊天工程源码](https://github.com/ahuangege/demo-chat)  ------    [在线体验](http://ahuang.shop/chat/) 
+3、qq群：875459630
 
