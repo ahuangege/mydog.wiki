@@ -55,6 +55,14 @@ app.rpc("chat-server-1").chat....
 ### Session类
 session中存着两个重要字段，uid和sid，sid是前端服务器的名字，uid是socket连接绑定的唯一标识，服务器推送消息时，依据这两个字段。前端服务器中调用bind方法，绑定唯一uid，session中可通过`set()`和`get()`方法存储自定义信息。后端服务器中的session是前端服务器在每次转发消息时对前端session的复制，后端自定义存储后必须调用`apply()`方法，才能转存到前端服务器，或者rpc到前端服调用`app.applySession()`方法。 **注意：session在调用set时会触发内部将session转为Buffer的操作，如果get某值并修改后没有重新set，则此修改不能反映在后端服。**
 
+### 数据流向图
+![数据流向图](images/dataflow.png)
+* 图中有master管理服，若干后端服，若干前端服（即网关），若干客户端。（注：服务器组每两个之间有一个socket连接，图中未画出）
+* 客户端向服务器发消息：经过 **①** ，到达前端服后，会调用protoDecode函数，如果该消息是本服消息，则调用msgDecode，并执行对应消息接口。如果此消息是后端服的，则拷贝sessionBuff一起编码，经过 **②** ，到达对应后端服后再调用msgDecode，并执行对应消息接口。
+* 前端服向客户端发消息：调用protoEncode函数编码后，经过  **③** ，到达客户端。
+* 后端服向客户端发消息：调用protoEncode函数编码后，加上uid数组信息，经过 **④** ，到达sid所对应前端服后解析出uid数组信息，向对应客户端发送消息，即经过 **⑤** ，到达对应客户端。
+* 服务器间，开发者rpc调用：即 **⑥** 。rpc调用的消息编码为 json，暂未开放自定义编码解码。
+
 ### mydog命令行
 1. `mydog init`  初始化项目
 2. `mydog start`  启动服务器
