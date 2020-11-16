@@ -23,9 +23,9 @@ master服务器（即`master.ts`）读取配置文件，启动所配置的服务
 ### 可选配置
 * 客户端直连socket
 ```
-app.setConfig("connector", { "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024 })
+app.setConfig("connector", { "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
 ```
-此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws和tcp两种，默认tcp。开发者可替换为自己的socket。）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。
+此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws和tcp两种，默认tcp。开发者可替换为自己的socket。）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。clientOnCb为客户端连接通知，clientOffCb为客户端离开通知。
 
 * 服务器rpc调用
 ```
@@ -42,8 +42,8 @@ app.setConfig("encodeDecode", { "protoDecode": protoDecode, "protoEncode": proto
 ### 路由
 * 当前端服转发客户端消息到后端服时，如果有多个后端服，则需提供路由函数以决定路由到哪个服务器。如下：
 ```
-app.route("chat", function (app: Application, session: Session, serverType: string, cb: (serverId: string)=>void) {
-    cb(session.get("chatServerId"));
+app.route("chat", function (session: Session) {
+    return session.get("chatServerId");
 });
 ```
 * 开发者rpc调用。
@@ -70,6 +70,7 @@ session中存着两个重要字段，uid和sid，sid是前端服务器的名字�
 4. `mydog stop`  关闭服务器
 5. `mydog remove`  关闭部分服务器
 6. `mydog removeT`  关闭部分服务器类型
+7. `mydog cmd`  根据route.ts生成对应消息号文件
 
 * `mydog start`
 ```
