@@ -110,6 +110,7 @@ mydog removeT serverType1 [serverType2 ...]
 关闭 serverType1 和serverType2 类型的服务器
 
 * `mydog cmd`  
+
 在项目src目录执行该命令，会根据config/sys/route.ts文件生成对应消息号config/cmd.ts。服务器给客户端主动发消息时，使用此文件中的消息名。
 
 ### 其他
