@@ -50,7 +50,7 @@ app.route("chat", function (session: Session) {
 ```
 app.rpc("chat-server-1").chat....
 ```
-"chat-server-1"即接收消息的服务器id。当为"*"时，为发送给所有chat类服务器 ， **注意：此时回调接收的数据结构有所改变。**rpc调用有完整的代码提示，非常方便，如下图：  
+"chat-server-1"即接收消息的服务器id。当为"*"时，为发送给所有chat类服务器 ， **注意：此时回调接收的数据结构有所改变。**  rpc调用有完整的代码提示，非常方便，如下图：  
 ![rpc代码提示](images/rpcshow.png)
 
 ### Session类
