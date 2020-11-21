@@ -50,7 +50,8 @@ app.route("chat", function (session: Session) {
 ```
 app.rpc("chat-server-1").chat....
 ```
-"chat-server-1"即接收消息的服务器id。当为"*"时，为发送给所有chat类服务器 ， **注意：此时回调接收的数据结构有所改变。**
+"chat-server-1"即接收消息的服务器id。当为"*"时，为发送给所有chat类服务器 ， **注意：此时回调接收的数据结构有所改变。**rpc调用有完整的代码提示，非常方便，如下图：  
+![rpc代码提示](images/rpcshow.png)
 
 ### Session类
 session中存着两个重要字段，uid和sid，sid是前端服务器的名字，uid是socket连接绑定的唯一标识，服务器推送消息时，依据这两个字段。前端服务器中调用bind方法，绑定唯一uid，session中可通过`set()`和`get()`方法存储自定义信息。后端服务器中的session是前端服务器在每次转发消息时对前端session的复制，后端自定义存储后必须调用`apply()`方法，才能转存到前端服务器，或者rpc到前端服调用`app.applySession()`方法。 **注意：session在调用set时会触发内部将session转为Buffer的操作，如果get某值并修改后没有重新set，则此修改不能反映在后端服。**
