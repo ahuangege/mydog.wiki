@@ -13,8 +13,17 @@ master服务器（即`master.ts`）读取配置文件，启动所配置的服务
 ### 项目目录结构
 ![目录结构](images/struct.png)
 *  基本配置文件在`config/sys`目录下。`master.ts`为master服务器端口配置，`servers.ts`为开发者自定义的服务器配置，`route.ts`为通信消息列表。
+```
+{ "id": "connector-", "idStart": 1, "host": "127.0.0.1", "port": [7010, 7012] }
+```
+servers.ts中可以配置如上，会被解析为如下配置（依赖于port参数，id从idStart开始对应递增）
+```
+{ "id": "connector-1", "idStart": 1, "host": "127.0.0.1", "port": 7010 },
+{ "id": "connector-2", "idStart": 1, "host": "127.0.0.1", "port": 7011 },
+{ "id": "connector-3", "idStart": 1, "host": "127.0.0.1", "port": 7012 },
+```
 
-*  `servers` 目录为通信消息入口。如 chat 表示聊天服务器，`handler`目录下接收客户端消息，`remote`目录下接收服务器之间的rpc调用消息。客户端发送`chat.main.chat`消息，服务器将会在chat/handler目录下main.ts文件中的chat方法处收到消息。开发者调用 `app.rpc("chat-server-1").chat.main.offline()`，将会在chat/remote目录下的main.ts文件里的offline方法中收到消息。 **注意：rpc调用如果传入了回调，则接收处必须调用回调，否则会触发超时。**
+*  `servers` 目录为通信消息入口。如 chat 表示聊天服务器，`handler`目录下接收客户端消息，`remote`目录下接收服务器之间的rpc调用消息。客户端发送`chat.main.chat`消息，服务器将会在chat/handler目录下main.ts文件中的chat方法处收到消息。开发者调用 `app.rpc("chat-server-1").chat.main.offline()`，将会在chat/remote目录下的main.ts文件里的offline方法中收到消息。 **注意：rpc调用如果传入了回调，则接收处必须调用回调，否则会触发超时。内部传输都是JSON编码，但是rpc调用和回调除去最后的函数参数后，如果最后一个参数为Buffer，则该Buffer会被直接传送而无需编码**
 
 * `app.ts`为程序入口文件
 
@@ -25,13 +34,13 @@ master服务器（即`master.ts`）读取配置文件，启动所配置的服务
 ```
 app.setConfig("connector", { "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
 ```
-此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws和tcp两种，默认tcp。开发者可替换为自己的socket。）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。clientOnCb为客户端连接通知，clientOffCb为客户端离开通知。
+此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws、wss和tcp，默认tcp。开发者可替换为自己的socket。wss时需传入cert和key参数）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。clientOnCb为客户端连接通知，clientOffCb为客户端离开通知。
 
 * 服务器rpc调用
 ```
- app.setConfig("rpc", {"timeout": 5, "maxLen": 10 * 1024 * 1024, "interval": 20})
+app.setConfig("rpc", { "timeout": 5, "maxLen": 10 * 1024 * 1024, "interval": 20, "noRpcMatrix": { "gate": ["connector"] } })
 ```
-此配置针对port。timeout为rpc超时时间。maxLen为单个消息包最大长度。interval为消息发送频率（毫秒），高于10则启用，默认不开启即立即发送。
+此配置针对port。timeout为rpc超时时间。maxLen为单个消息包最大长度。interval为消息发送频率（毫秒），高于10则启用，默认不开启即立即发送（可针对服务器类型进行配置）。noRpcMatrix为服务器间不建立socket连接的矩阵，上述配置表示gate类型和connector类型的服务器间无socket连接，即不能通信。
 
 * 编码解码
 ```
@@ -62,7 +71,7 @@ session中存着两个重要字段，uid和sid，sid是前端服务器的名字�
 * 客户端向服务器发消息：经过 **①** ，到达前端服后，会调用protoDecode函数，如果该消息是本服消息，则调用msgDecode，并执行对应消息接口。如果此消息是后端服的，则拷贝sessionBuff一起编码，经过 **②** ，到达对应后端服后再调用msgDecode，并执行对应消息接口。
 * 前端服向客户端发消息：调用protoEncode函数编码后，经过  **③** ，到达客户端。
 * 后端服向客户端发消息：调用protoEncode函数编码后，加上uid数组信息，经过 **④** ，到达sid所对应前端服后解析出uid数组信息，向对应客户端发送消息，即经过 **⑤** ，到达对应客户端。
-* 服务器间，开发者rpc调用：即 **⑥** 。rpc调用的消息编码为 json，暂未开放自定义编码解码。
+* 服务器间，开发者rpc调用：即 **⑥** 。rpc调用的消息编码为 json，最后一个为Buffer时则该Buffer无需编码。
 
 ### mydog命令行
 1. `mydog init`  初始化项目
