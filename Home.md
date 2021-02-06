@@ -1,5 +1,5 @@
 
-[English](Home_en.md)
+[English](./Home_en.md)
 ### 官网
 <http://mydog.wiki>
 
