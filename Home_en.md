@@ -1,4 +1,4 @@
-[中文](wiki)
+[中文]()
 
 ### Official Website
 <http://mydog.wiki/#/en/>
