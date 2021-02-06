@@ -1,3 +1,8 @@
+
+[English](Home_en.md)
+### 官网
+<http://mydog.wiki>
+
 ### 概述
 * 欢迎使用mydog。
 * mydog采用全拓扑结构，水平扩展只需添加配置即可。
@@ -49,7 +54,7 @@ app.setConfig("encodeDecode", { "protoDecode": protoDecode, "protoEncode": proto
 此配置是服务器与客户端的通信协议及编解码协议。客户端单个消息包到达后，会调用protoDecode函数，此函数返回cmdId（整数类型）和msg(Buffer类型)两个参数，其中cmdId为消息序号（即在route.ts中的数组下标），如果此消息是前端服的，则调用msgDecode，并执行对应消息接口。如果此消息是后端服的，则拷贝session一起编码后转发至对应后端服，到达后再调用msgDecode，并执行对应消息接口。当服务器发送消息给客户端时，会调用protoEncode函数进行编码。
 
 ### 路由
-* 当前端服转发客户端消息到后端服时，如果有多个后端服，则需提供路由函数以决定路由到哪个服务器。如下：
+* 当前端服转发客户端消息到后端服时，需提供路由函数以决定路由到哪个服务器。如下：
 ```
 app.route("chat", function (session: Session) {
     return session.get("chatServerId");
@@ -120,11 +125,15 @@ mydog removeT serverType1 [serverType2 ...]
 
 * `mydog cmd`  
 
-在项目src目录执行该命令，会根据config/sys/route.ts文件生成对应消息号config/cmd.ts。服务器给客户端主动发消息时，使用此文件中的消息名。
+在项目`src`目录执行该命令，会根据`config/sys/route.ts`文件生成对应消息文件：
+1. `config/cmd.ts`服务器使用。服务器给客户端主动发消息时，使用此文件中的消息号。
+2. `config/CmdClient.cs`客户端`unity`使用。
+3. `config/cmdClient.ts`客户端`cocos creator`使用。
+4. 如有其他语言需要，请自行写代码生成。
 
 ### 其他
-1、qq群：875459630  
-2、[mydog源码视频讲解](https://www.bilibili.com/video/BV1Zp4y1W7n5/)  
-3、[聊天工程源码](https://github.com/ahuangege/demo-chat)  ---  [在线体验](http://ahuang.shop/chat/) --- [视频讲解](https://www.bilibili.com/video/BV1Jr4y1K7KR/)  
-4、[斗地主源码](https://github.com/ahuangege/doudizhu)  --- [在线体验](http://ahuang.shop/doudizhu/)  
+1. QQ群：875459630
+2. [mydog源码视频讲解](https://www.bilibili.com/video/BV1Zp4y1W7n5/)  
+3. [聊天工程源码](https://github.com/ahuangege/demo-chat)  ---  [在线体验](http://mydog.wiki/games/chat/) --- [视频讲解](https://www.bilibili.com/video/BV1Jr4y1K7KR/)  
+4. [斗地主源码](https://github.com/ahuangege/doudizhu)  --- [在线体验](http://mydog.wiki/games/doudizhu/)   
 
