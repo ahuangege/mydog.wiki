@@ -1,4 +1,4 @@
-**[中文](wiki/Home.md)**
+[中文](wiki/Home)
 
 ### Official Website
 <http://mydog.wiki/#/en/>
