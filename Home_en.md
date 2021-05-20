@@ -37,7 +37,7 @@ The servers.ts can be configured as above and will be parsed as the following co
 ### Optional  Configuration
 * The client connects directly to the socket
 ```
-app.setConfig("connector", { "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
+app.setConfig("connector", { "connector": connector.Tcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
 ```
 This configuration is for clientPort. The connector is the socket type directly connected to the client (ws, wss and tcp are provided inside the framework, and the default is tcp. Developers can replace it with their own socket. The cert and key parameters must be passed in for wss). Heartbeat is the heartbeat interval. maxConnectionNum is the maximum number of connections. maxLen is the maximum length of a single message packet. clientOnCb is the client connection notification, and clientOffCb is the client leaving notification.
 
@@ -68,7 +68,7 @@ app.rpc("chat-server-1").chat....
 ![rpc call](images/rpcshow.png)
 
 ### Session Class
-There are two important fields in the session, uid and sid, sid is the name of the frontend server, and uid is the unique identifier bound to the socket connection. The server pushes messages according to these two fields. The bind method is called in the frontend server to bind a unique uid, and custom information can be stored in the session through the `set()` and `get()` methods. The session in the backend server is a copy of the frontend session every time the frontend server forwards a message. After custom storage on the backend, the `apply()` method must be called to transferred to the frontend server, or rpc to the frontend server to call` app.applySession()` method. **Note: Session will trigger the internal conversion of session to Buffer when calling set. If you get a certain value and do not reset after modification, this modification cannot be reflected in the backend server. **
+There are two important fields in the session, uid and sid, sid is the name of the frontend server, and uid is the unique identifier bound to the socket connection. The server pushes messages according to these two fields. The bind method is called in the frontend server to bind a unique uid, and custom information can be stored in the session through the `set()` and `get()` methods. The session in the backend server is a copy of the frontend session every time the frontend server forwards a message. After custom storage on the backend, the `apply()` method must be called to transferred to the frontend server, or rpc to the frontend server to call` app.getSession()` method, then modify. **Note: Session will trigger the internal conversion of session to Buffer when calling set. If you get a certain value and do not reset after modification, this modification cannot be reflected in the backend server. **
 
 ### Data Flow Diagram
 ![data flow](images/dataflow.png)
