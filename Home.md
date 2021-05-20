@@ -38,7 +38,7 @@ servers.ts中可以配置如上，会被解析为如下配置（依赖于port参
 ### 可选配置
 * 客户端直连socket
 ```
-app.setConfig("connector", { "connector": connector.connectorTcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
+app.setConfig("connector", { "connector": connector.Tcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
 ```
 此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws、wss和tcp，默认tcp。开发者可替换为自己的socket。wss时需传入cert和key参数）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。clientOnCb为客户端连接通知，clientOffCb为客户端离开通知。
 
@@ -69,7 +69,7 @@ app.rpc("chat-server-1").chat....
 ![rpc代码提示](images/rpcshow.png)
 
 ### Session类
-session中存着两个重要字段，uid和sid，sid是前端服务器的名字，uid是socket连接绑定的唯一标识，服务器推送消息时，依据这两个字段。前端服务器中调用bind方法，绑定唯一uid，session中可通过`set()`和`get()`方法存储自定义信息。后端服务器中的session是前端服务器在每次转发消息时对前端session的复制，后端自定义存储后必须调用`apply()`方法，才能转存到前端服务器，或者rpc到前端服调用`app.applySession()`方法。 **注意：session在调用set时会触发内部将session转为Buffer的操作，如果get某值并修改后没有重新set，则此修改不能反映在后端服。**
+session中存着两个重要字段，uid和sid，sid是前端服务器的名字，uid是socket连接绑定的唯一标识，服务器推送消息时，依据这两个字段。前端服务器中调用bind方法，绑定唯一uid，session中可通过`set()`和`get()`方法存储自定义信息。后端服务器中的session是前端服务器在每次转发消息时对前端session的复制，后端自定义存储后必须调用`apply()`方法，才能转存到前端服务器，或者rpc到前端服调用`app.getSession()`方法获得session后进行操作。 **注意：session在调用set时会触发内部将session转为Buffer的操作，如果get某值并修改后没有重新set，则此修改不能反映在后端服。**
 
 ### 数据流向图
 ![数据流向图](images/dataflow.png)
