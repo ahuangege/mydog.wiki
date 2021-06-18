@@ -1,7 +1,7 @@
 [中文](Home)
 
 ### Official Website
-<http://mydog.wiki/#/en/>
+<https://mydog.wiki/#/en/>
 
 ### About
 * Welcome to mydog.
