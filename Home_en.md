@@ -62,9 +62,15 @@ app.route("chat", function (session: Session) {
 ```
 * Developer rpc call.
 ```
-app.rpc("chat-server-1").chat....
+// callback form
+this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) => {
+
+});
+
+// await form
+let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg);
 ```
-"chat-server-1" is the id of the server that receives the message. When it is "*", it is sent to all chat servers. **Note: At this time, the data structure received by the callback has changed. ** rpc calls have complete code hints, which is very convenient, as shown in the following figure:
+"connector-server-1" is the id of the server that receives the message. When it is "*", it is sent to all connector servers(**Note: The receiver cannot return data at this time**). rpc calls have complete code hints, which is very convenient, as shown in the following figure:
 ![rpc call](images/rpcshow.png)
 
 ### Session Class
