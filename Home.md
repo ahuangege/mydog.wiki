@@ -72,7 +72,7 @@ this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) =>
 // await 形式
 let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg);
 ```
-"connector-server-1"即接收消息的服务器id。当为"*"时，为发送给所有chat类服务器（**注意：此时接收方无法返回数据**）。  rpc调用有完整的代码提示，非常方便，如下图：  
+"connector-server-1"即接收消息的服务器id。当为"*"时，为发送给所有connector类服务器（**注意：此时接收方无法返回数据**）。  rpc调用有完整的代码提示，非常方便，如下图：  
 ![rpc代码提示](images/rpcshow.png)
 
 ### Session类
