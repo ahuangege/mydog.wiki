@@ -40,7 +40,7 @@ servers.ts中可以配置如上，会被解析为如下配置（依赖于port参
 ```
 app.setConfig("connector", { "connector": connector.Tcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
 ```
-此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws、wss和tcp，默认tcp。开发者可替换为自己的socket。wss时需传入cert和key参数）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。clientOnCb为客户端连接通知，clientOffCb为客户端离开通知。
+此配置针对clientPort。connector为客户端直连的socket类（框架内部提供ws和tcp，默认tcp。开发者可替换为自己的socket。ws时如果需要ssl证书，则需传入ssl，cert和key参数）。heartbeat为心跳间隔。maxConnectionNum为最大连接数。maxLen为单个消息包最大长度。clientOnCb为客户端连接通知，clientOffCb为客户端离开通知。
 
 * 服务器rpc调用
 ```
