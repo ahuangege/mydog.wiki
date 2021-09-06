@@ -39,7 +39,7 @@ The servers.ts can be configured as above and will be parsed as the following co
 ```
 app.setConfig("connector", { "connector": connector.Tcp, "heartbeat": 6, "maxConnectionNum": 2000, "maxLen": 10 * 1024 * 1024, "clientOnCb": clientOnCb, "clientOffCb": clientOffCb })
 ```
-This configuration is for clientPort. The connector is the socket type directly connected to the client (ws, wss and tcp are provided inside the framework, and the default is tcp. Developers can replace it with their own socket. The cert and key parameters must be passed in for wss). Heartbeat is the heartbeat interval. maxConnectionNum is the maximum number of connections. maxLen is the maximum length of a single message packet. clientOnCb is the client connection notification, and clientOffCb is the client leaving notification.
+This configuration is for clientPort. The connector is the socket type directly connected to the client (ws and tcp are provided inside the framework, and the default is tcp. Developers can replace it with their own socket. When ws, if you want ssl certificate, the ssl, cert and key parameters must be passed in). Heartbeat is the heartbeat interval. maxConnectionNum is the maximum number of connections. maxLen is the maximum length of a single message packet. clientOnCb is the client connection notification, and clientOffCb is the client leaving notification.
 
 * Server rpc call
 ```
