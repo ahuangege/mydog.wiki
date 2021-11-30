@@ -1,3 +1,3 @@
 
-* [中文](wiki/zh/app.md)
+* [中文](wiki/../zh/app.md)
 * [English](wiki/en/app.md)
