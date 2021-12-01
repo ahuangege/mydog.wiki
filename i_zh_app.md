@@ -59,7 +59,7 @@
 
 ### setConfig()
 `setConfig(key: string, value: any): void`
-* [可选配置项](/zh/setConfig.md)
+* [可选配置项](i_zh_可选配置)
 
 ### set()
 `set<T = any>(key: string | number, value: T): T`
