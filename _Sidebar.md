@@ -1,4 +1,4 @@
-### 中文
+### [中文](Home)
 * [安装和启动](i_zh_安装和启动)
 * [快速开始](i_zh_快速开始)
 * [数据流向图](i_zh_数据流向图)
@@ -10,7 +10,7 @@
 * [其他](i_zh_其他)
   
 
-### English
+### [English](Home_en)
 * [Installation and startup](i_en_install_startup)
 * [Quick start](i_en_quick_start)
 * [Data flow](i_en_dataflow)
