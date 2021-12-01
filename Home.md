@@ -17,5 +17,12 @@
 
 ### 使用教程
 
-* [安装和启动](wiki/安装和启动)
-* [快速开始](wiki/start)
+* [安装和启动](wiki/i_zh_安装和启动)
+* [快速开始](wiki/i_zh_快速开始)
+* [数据流向图](wiki/i_zh_数据流向图)
+* [可选配置](wiki/i_zh_可选配置)
+* [自定义connector](wiki/i_zh_自定义connector)  
+* api
+  * [Application](wiki/i_zh_app)
+  * [Session](wiki/i_zh_session)
+* [其他](wiki/i_zh_其他)

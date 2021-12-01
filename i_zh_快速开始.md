@@ -1,4 +1,6 @@
 
+# 快速开始
+
 ### 项目目录结构
 ![image](images/struct.png)
 * 以聊天demo作为示例
@@ -83,7 +85,7 @@ app.route("chat", function (session: Session) {
 ```  
 
 ### rpc调用
-##### 一、回调形式 <!-- {docsify-ignore} -->
+##### 一、回调形式 
 ```js
 this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) => {
 
@@ -109,7 +111,7 @@ const enum rpcErr {
 }
 ```
 
-##### 二、await形式  <!-- {docsify-ignore} -->
+##### 二、await形式  
 ```js
 let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg);
 ```
@@ -117,7 +119,7 @@ let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg)
 1、rpcAwait调用的消息编码为 json。但调用方最后一个参数为Buffer时则该Buffer无需编码，直接转发。被调用方返回数据时，如果类型为Buffer，或者类型为数组且最后一个元素是Buffer，则该Buffer无需编码。  
 2、rpcAwait调用，如果内部错误（无目标服务器或超时），则返回的数据是`undefined`。  
 
-##### 三、其他   <!-- {docsify-ignore} -->
+##### 三、其他   
 1、`connector-server-1`即接收消息的服务器id。当为`*`时，为发送给所有connector类服务器（`注意：此时不会返回数据`）。  
 2、rpc调用有完整的代码提示，只需要填写声明文件，可参考项目代码，如下：  
 ``` js

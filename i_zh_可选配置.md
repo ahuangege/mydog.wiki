@@ -1,3 +1,5 @@
+# 可选配置
+
 ### rpc配置
 `app.setConfig(key: "rpc", value: I_rpcConfig);`
 
@@ -126,7 +128,7 @@ interface I_encodeDecodeConfig {
 ```
 * 客户端来的数据经过`protoDecode`解码出消息号`cmd`和具体的消息字节流`msg`，`msg`会被传到`msgDecode`解码出具体的消息内容。
 * 向客户端发消息时，`protoEncode`将消息号和具体的消息内容编码出字节流，该字节流被直接发送到客户端。所以`msgEncode`是被包含在`protoEncode`函数中的。
-* 可参考[数据流向图](/zh/dataflow.md)。
+* 可参考[数据流向图](i_zh_数据流向图)。
 
 
 

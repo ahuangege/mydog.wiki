@@ -1,4 +1,5 @@
-### Custom connector <!-- {docsify-ignore} -->
+# Custom connector
+
 ``` js
 /**
  * Custom connector class

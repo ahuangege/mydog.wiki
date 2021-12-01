@@ -1,6 +1,7 @@
+# Quick start
 
 ### Project Directory Structure
-![image](../images/struct.png)
+![image](images/struct.png)
 * Take chat demo as an example
 * The basic configuration file is in the `config/sys` directory. `master.ts` is the master server port configuration, `servers.ts` is the developer-defined server configuration, and `route.ts` is the communication message list. To add a server, you only need to add the corresponding configuration in `servers.ts`, and all communication messages must be in `route.ts`.
 * The `servers` directory is the entry for communication messages. For example, chat represents a chat type server. Client messages are received under the `handler` directory, and rpc call messages between servers are received under the `remote` directory. The client sends a `chat.main.chat` message, the server will receive the message at the `chat` method in the `servers/chat/handler/main.ts` file, and call `next()` after receiving the message, data can be sent to the client. Developers call `app.rpc("chat-server-1").chat.main.offline()`, they will receive it in the `offline` method in the `servers/chat/remote/main.ts` file.
@@ -81,7 +82,7 @@ app.route("chat", function (session: Session) {
 ```  
 
 ### Rpc Call
-##### 一、callback form <!-- {docsify-ignore} -->  
+##### 一、callback form
 ```js
 this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) => {
 
@@ -107,7 +108,7 @@ const enum rpcErr {
 }
 ```
 
-##### 二、await form  <!-- {docsify-ignore} -->  
+##### 二、await form
 ```js
 let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg);
 ```
@@ -115,7 +116,7 @@ Notice:
 1. The message code called by rpcAwait is json. But when the last parameter of the caller is Buffer, the Buffer does not need to be encoded and forwarded directly. When the callee returns data, if the type is Buffer, or the type is an array and the last element is Buffer, the Buffer does not need to be encoded.
 2. rpcAwait is called. If there is an internal error (no target server or timeout), the returned data is `undefined`.
 
-##### 三、others   <!-- {docsify-ignore} -->   
+##### 三、others 
 1. `connector-server-1` is the id of the server that receives the message. When it is `*`, it is sent to all connector servers (`Note: no data will be returned at this time`).  
 2. There is a complete code prompt for rpc call, just fill in the declaration file, you can refer to the project code, as follows:   
 

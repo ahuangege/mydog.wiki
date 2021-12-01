@@ -1,7 +1,8 @@
 
 
-### 数据流向图  <!-- {docsify-ignore-all} -->
-![image](../images/dataflow.png)
+# 数据流向图
+
+![image](images/dataflow.png)
 * 图中有master管理服，若干后端服，若干前端服（即网关），若干客户端。（注：服务器组每两个之间有一个socket连接，图中未画出）
 * 客户端向服务器发消息：经过 **①** ，到达前端服，调用`protoDecode`函数，经过消息过滤器`cmdFilter`后，如果该消息是本服消息，则调用`msgDecode`，并执行对应消息接口。如果此消息是后端服的，则拷贝`sessionBuff`一起编码，经过 **②** ，到达对应后端服后再调用`msgDecode`，并执行对应消息接口。
 * 前端服向客户端发消息：调用`protoEncode`函数编码后，经过  **③** ，到达客户端。

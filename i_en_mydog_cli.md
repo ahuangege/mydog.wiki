@@ -1,5 +1,5 @@
 
-### mydog command line
+# mydog command line
 1. `mydog init`  Initialize the project
 2. `mydog start`  Start the server
 3. `mydog list`  Server monitoring
@@ -24,7 +24,7 @@ app.setConfig("mydogList", () => {
     return [{ "title": "cpu(%)", "value": getCpuUsage() }];
 });
 ```
-![image](../images/mydoglist.png)
+![image](images/mydoglist.png)
 
 ### mydog &nbsp; stop
 ```

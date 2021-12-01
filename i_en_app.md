@@ -1,127 +1,127 @@
-# Application类
+# Application Class
 
 ### appName  
 `appName: string`
-* 应用名称
+* Application Name
 
 ### base  
 `readonly base: string`
-* 项目根路径
+* Root path
 
 ### env
 `readonly env: string`
-* 启动环境
+* Startup environment
 
 ### serverId
 `readonly serverId: string`
-* 服务器id
+* Server id
 
 ### serverType
 `readonly serverType: string`
-* 服务器类型
+* Server type
 
 ### serverInfo
 `readonly serverInfo: ServerInfo`
-* 本服务器的配置
+* The configuration of this server
 
 ### routeConfig
 `readonly routeConfig: string[]`
-* 配置：route.ts
+* configuration：route.ts
 
 ### masterConfig
 `readonly masterConfig: ServerInfo`
-* 配置：master.ts
+* configuration：master.ts
 
 ### serversConfig
 `readonly serversConfig: { [serverType: string]: ServerInfo[] }` 
-* 配置：servers.ts
+* configuration：servers.ts
 
 ### startTime
 `readonly startTime: number` 
-* 服务器启动时刻
+* Server start time
 
 ### clientNum
 `readonly clientNum: number` 
-* 所有的socket连接数`（前端服调用）`
+* The number of all socket connections `(frontend server call)`
 
 ### start()
 `start(): void`
-* 启动服务器
+* Start the server
 
 ### rpc()
 `rpc(serverId: string): Rpc`
-* rpc调用，回调形式
+* rpc call, callback form
 
 ### rpcAwait()
 `rpcAwait(serverId: string, notify?: boolean): Rpc`
-* rpc调用，await形式
-* notify表示是否是通知类消息 （默认false）
+* rpc call，await form
+* notify indicates whether it is a notification message （default false）
 
 ### setConfig()
 `setConfig(key: string, value: any): void`
-* [可选配置项](/zh/setConfig.md)
+* [Optional configuration items](i_en_Optional)
 
 ### set()
 `set<T = any>(key: string | number, value: T): T`
-* 设置键值对
+* Set key-value pairs
 
 ### get()
 `get<T = any>(key: string | number): T`
-* 获取键值对
+* Get key-value pairs
 
 ### delete()
 `delete(key: string | number): void`
-* 删除键值对
+* Delete key-value pairs
 
 ### getServersByType()
 `getServersByType(serverType: string): ServerInfo[]`
-* 获取某一类服务器
+* Get a certain type of server
 
 ### getServerById()
 `getServerById(serverId: string): ServerInfo`
-* 获取某一个服务器
+* Get a server
 
 ### route()
 `route(serverType: string, routeFunc: (session: Session) => string): void`
-* 路由配置`（前端服调用）`
+* Routing configuration `(frontend server call)`
 
 ### getSession()
 `getSession(uid: number): Session`
-* 获取客户端session`（前端服调用）`
+* Get client session by uid`(frontend server call)`
 
 ### getAllClients()
 `getAllClients(): { [uid: number]: I_clientSocket }`
-* 获取本服的所有客户端`（前端服调用）`
+* Get all clients of this server`(frontend server call)`
 
 ### sendMsgByUid()
 `sendMsgByUid(cmd: number, msg: any, uids: number[]): void`
-* 向客户端发送消息`（前端服调用）`
+* Send a message to the client `(frontend server call)`
 
 ### sendAll()
 `sendAll(cmd: number, msg: any): void`
-* 向本服的所有客户端发送消息`（前端服调用）`
+* Send a message to all clients of this server `(frontend server call)`
 
 ### sendMsgByUidSid()
 `sendMsgByUidSid(cmd: number, msg: any, uidsid: { "uid": number, "sid": string }[]): void`
-* 向客户端发送消息`（后端服调用）`
+* Send a message to the client `(backend server call)`
 
 ### sendMsgByGroup()
 `sendMsgByGroup(cmd: number, msg: any, group: { [sid: string]: number[] }): void`
-* 向客户端发送消息`（后端服调用）`
+* Send a message to the client `(backend server call)`
 
 ### configure()
 `configure(serverType: string, cb: () => void): void`
-* 配置服务器执行函数
+* Configure server execution function
 
 ### on()
 `on(event: "onAddServer" | "onRemoveServer", cb: (serverInfo: ServerInfo) => void): void`
-* 监听事件（添加服务器，移除服务器）
+* Monitor events (add server, remove server)
 
-### 服务器信息 <!-- {docsify-ignore} -->
+### server information
 ``` js
 interface ServerInfo {
     /**
-     * 服务器id
+     * Server id
      */
     readonly "id": string;
     /**
@@ -133,7 +133,7 @@ interface ServerInfo {
      */
     readonly "port": number;
     /**
-     * 是否是前端服务器
+     * Is it a frontend server
      */
     readonly "frontend": boolean;
     /**
@@ -141,7 +141,7 @@ interface ServerInfo {
      */
     readonly "clientPort": number;
     /**
-     * 服务器类型 [注：由框架内部赋值]
+     * Server type [Note: Assigned by the framework]
      */
     readonly "serverType": string;
 

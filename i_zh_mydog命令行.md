@@ -1,5 +1,6 @@
 
-### mydog命令行
+# mydog命令行
+
 1. `mydog init`  初始化项目
 2. `mydog start`  启动服务器
 3. `mydog list`  服务器监控
@@ -24,7 +25,7 @@ app.setConfig("mydogList", () => {
     return [{ "title": "cpu(%)", "value": getCpuUsage() }];
 });
 ```
-![image](../images/mydoglist.png)
+![image](images/mydoglist.png)
 
 ### mydog &nbsp; stop
 ```

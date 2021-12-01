@@ -1,3 +1,5 @@
+# Optional
+
 ### rpc configuration
 `app.setConfig(key: "rpc", value: I_rpcConfig);`
 
@@ -126,7 +128,7 @@ interface I_encodeDecodeConfig {
 ```
 * The data from the client is decoded by `protoDecode` to get the message number `cmd` and the specific message byte stream `msg`, and `msg` will be passed to `msgDecode` to decode the specific message content.
 * When sending a message to the client, `protoEncode` encodes the message number and specific message content into a byte stream, and the byte stream is sent directly to the client. So `msgEncode` is included in the `protoEncode` function.
-* Please refer to [Data Flow Diagram](/en/dataflow.md).
+* Please refer to [Data Flow Diagram](i_en_dataflow).
 
 
 
