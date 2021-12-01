@@ -1,3 +1,2 @@
 
-* [中文](./zh/app.md)
-* [English](/en/app.md)
+* [English](wiki/home_en.md)
