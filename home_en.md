@@ -1,2 +1,2 @@
 
-* [中文](wiki/Home.md)
+* [中文](Home.md)
