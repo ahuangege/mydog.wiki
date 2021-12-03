@@ -177,3 +177,11 @@ interface I_recognizeTokenConfig {
 `app.setConfig(key: "mydogList", value: () => { "title": string, "value": string }[]);`
 * Add custom display content when `mydog list`.
 
+
+### Server shutdown callback
+`setConfig(key: "onBeforeExit", value: (cb: () => void) => void): void;`
+* This callback is triggered when the `mydog remove/removeT/stop` command is received.
+
+### Receive messages from mydog send
+`setConfig(key: "onMydogSend", value: (args: string[], cb: (data: any) => void) => void): void;`
+* Receive messages from mydog send

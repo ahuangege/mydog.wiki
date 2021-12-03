@@ -178,3 +178,10 @@ interface I_recognizeTokenConfig {
 `app.setConfig(key: "mydogList", value: () => { "title": string, "value": string }[]);`
 * `mydog list`时添加自定义显示的内容。
 
+### 服务器关闭回调
+`setConfig(key: "onBeforeExit", value: (cb: () => void) => void): void;`
+* 在收到`mydog remove/removeT/stop`命令时，会触发此回调。
+
+### 接收 mydog send 发来的消息
+`setConfig(key: "onMydogSend", value: (args: string[], cb: (data: any) => void) => void): void;`
+* 接收 `mydog send`发来的消息。
