@@ -4,6 +4,7 @@
 * [数据流向图](i_zh_数据流向图)
 * [可选配置](i_zh_可选配置)
 * [自定义connector](i_zh_自定义connector)  
+* [mydog 命令行](i_zh_mydog命令行)  
 * api
   * [Application](i_zh_app)
   * [Session](i_zh_session)
@@ -16,6 +17,7 @@
 * [Data flow](i_en_dataflow)
 * [Optional](i_en_Optional)
 * [Custom connector](i_en_custom_connector)  
+* [Mydog cli](i_en_mydog_cli)  
 * api
   * [Application](i_en_app)
   * [Session](i_en_session)
