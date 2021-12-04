@@ -22,6 +22,7 @@
 * [数据流向图](wiki/i_zh_数据流向图)
 * [可选配置](wiki/i_zh_可选配置)
 * [自定义connector](wiki/i_zh_自定义connector)  
+* [mydog 命令行](i_zh_mydog命令行)  
 * api
   * [Application](wiki/i_zh_app)
   * [Session](wiki/i_zh_session)

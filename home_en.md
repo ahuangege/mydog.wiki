@@ -19,6 +19,7 @@ The `mydog` framework is a minimalist and powerful game server framework develop
 * [Data flow](i_en_dataflow)
 * [Optional](i_en_Optional)
 * [Custom connector](i_en_custom_connector)  
+* [Mydog cli](i_en_mydog_cli)  
 * api
   * [Application](i_en_app)
   * [Session](i_en_session)
