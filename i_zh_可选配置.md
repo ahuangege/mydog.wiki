@@ -167,7 +167,7 @@ interface I_recognizeTokenConfig {
 
 
 ### 内部日志输出
-`setConfig(key: "logger", value: (type: "frame" | "msg", level: "info" | "warn" | "error", msg: string) => void);`
+`setConfig(key: "logger", value: (level: "debug" | "info" | "error", msg: string) => void);`
 * 框架内部会将相关日志通过此配置传给开发者。
 
 

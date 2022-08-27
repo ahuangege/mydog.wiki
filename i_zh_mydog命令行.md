@@ -14,7 +14,7 @@
 ```
 mydog start -d -e env [id1 id2 ...]
 ```  
-在项目`dist`目录执行该命令。 -d表示后台运行，-e env为设置环境，即选用server.ts里对应配置。id1 id2表示启动的服务器id，不传则全部启动。
+在项目`dist`目录执行该命令。 -d表示后台运行，-e env为设置环境，即选用server.ts里对应配置。id1 id2表示启动的服务器id，不传则全部启动。id1 id2 id3 可简写成 id1~3。
 
 ### mydog &nbsp; list
 ```

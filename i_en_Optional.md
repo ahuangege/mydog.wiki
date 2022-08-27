@@ -166,7 +166,7 @@ interface I_recognizeTokenConfig {
 
 
 ### internal log output
-`setConfig(key: "logger", value: (type: "frame" | "msg", level: "info" | "warn" | "error", msg: string) => void);`
+`setConfig(key: "logger", value: (level: "debug" | "info" | "error", msg: string) => void);`
 * The framework will pass relevant logs to developers through this configuration.
 
 

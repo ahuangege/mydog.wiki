@@ -13,7 +13,7 @@
 ```
 mydog start -d -e env [id1 id2 ...]
 ```  
-Execute this command in the project `dist` directory. -d means running in the background, -e env is the setting environment, that is, the corresponding configuration in server.ts is selected. id1 id2 means the id of the server to be started. If it is not passed, all will be started.
+Execute this command in the project `dist` directory. -d means running in the background, -e env is the setting environment, that is, the corresponding configuration in server.ts is selected. id1 id2 means the id of the server to be started. If it is not passed, all will be started. id1 id2 id3 can be abbreviated as id1~3.
 
 ### mydog &nbsp; list
 ```
