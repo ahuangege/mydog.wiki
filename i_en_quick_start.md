@@ -90,23 +90,8 @@ this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) =>
 ```
 Notice:  
 1. The message encoded by rpc is json. But when the last parameter is Buffer, the Buffer does not need to be encoded and forwarded directly, and the same is true for callbacks.
-2. If a callback function is passed in, the message receiver needs to call the callback, otherwise it will trigger a timeout, and the type of the first parameter of the callback function must be `rpcErr`  
-``` js  
-const enum rpcErr {
-    /**
-     * no error
-     */
-    ok = 0,
-    /**
-     * no target server
-     */
-    noServer = 1,
-    /**
-     * rpc timeout
-     */
-    timeout = 2
-}
-```
+2. If a callback function is passed in, the message receiver needs to call the callback, otherwise it will trigger a timeout. The first parameter of the callback function is of type bool, indicating that no is a timeout error. 
+
 
 ##### 二、await form
 ```js
@@ -114,7 +99,7 @@ let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg)
 ```
 Notice:  
 1. The message code called by rpcAwait is json. But when the last parameter of the caller is Buffer, the Buffer does not need to be encoded and forwarded directly. When the callee returns data, if the type is Buffer, or the type is an array and the last element is Buffer, the Buffer does not need to be encoded.
-2. rpcAwait is called. If there is an internal error (no target server or timeout), the returned data is `undefined`.
+2. rpcAwait is called. If there is an timeout error, the returned data is `undefined`.
 
 ##### 三、others 
 1. `connector-server-1` is the id of the server that receives the message. When it is `*`, it is sent to all connector servers (`Note: no data will be returned at this time`).  

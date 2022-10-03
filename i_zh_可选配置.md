@@ -32,7 +32,11 @@ interface I_rpcConfig {
     /**
      * 不建立socket连接的矩阵
      */
-    "noRpcMatrix"?: { [serverType: string]: string[] }
+    "noRpcMatrix"?: { [serverType: string]: string[] },
+    /**
+     * rpc 消息缓存长度（默认 5000）
+     */
+    "msgCacheLength"?: number,
 }
 ```
 
@@ -83,11 +87,7 @@ interface I_connectorConfig {
      * 客户端离开通知
      */
     "clientOffCb"?: (session: Session) => void,
-    /**
-     * 消息过滤。返回true，则该消息会被丢弃。
-     */
-    "cmdFilter"?: (session: Session, cmd: number) => boolean,
-
+    
     [key: string]: any,
 }
 ```

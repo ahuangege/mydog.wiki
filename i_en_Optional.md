@@ -33,6 +33,10 @@ interface I_rpcConfig {
      * matrix without socket connection
      */
     "noRpcMatrix"?: { [serverType: string]: string[] }
+    /**
+     * RPC message cache length (default: 5000)
+     */
+    "msgCacheLength"?: number,
 }
 ```
 
@@ -83,10 +87,6 @@ interface I_connectorConfig {
      * client leaving notification
      */
     "clientOffCb"?: (session: Session) => void,
-    /**
-     * message filtering. Return true, the message will be discarded.
-     */
-    "cmdFilter"?: (session: Session, cmd: number) => boolean,
 
     [key: string]: any,
 }

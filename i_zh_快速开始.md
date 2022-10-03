@@ -87,29 +87,14 @@ app.route("chat", function (session: Session) {
 ### rpc调用
 ##### 一、回调形式 
 ```js
-this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) => {
+this.app.rpc("connector-server-1").connector.main.test(msg, (err: boolean, res) => {
 
 });
 ```
 注意：  
 1、rpc调用的消息编码为 json。但最后一个参数为Buffer时则该Buffer无需编码，直接转发，回调时同理。  
-2、如果传入了回调函数，则消息接收处需要调用回调，否则会触发超时，且回调函数第一个参数类型必须是`rpcErr`
-``` js
-const enum rpcErr {
-    /**
-     * 没有错误
-     */
-    ok = 0,
-    /**
-     * 没有目标服务器
-     */
-    noServer = 1,
-    /**
-     * rpc超时
-     */
-    timeout = 2
-}
-```
+2、如果传入了回调函数，则消息接收处需要调用回调，否则会触发超时，且回调函数第一个参数类型为bool，表示是否是超时错误。
+
 
 ##### 二、await形式  
 ```js
@@ -117,7 +102,7 @@ let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg)
 ```
 注意：  
 1、rpcAwait调用的消息编码为 json。但调用方最后一个参数为Buffer时则该Buffer无需编码，直接转发。被调用方返回数据时，如果类型为Buffer，或者类型为数组且最后一个元素是Buffer，则该Buffer无需编码。  
-2、rpcAwait调用，如果内部错误（无目标服务器或超时），则返回的数据是`undefined`。  
+2、rpcAwait调用，如果超时错误，则返回的数据是`undefined`。  
 
 ##### 三、其他   
 1、`connector-server-1`即接收消息的服务器id。当为`*`时，为发送给所有connector类服务器（`注意：此时不会返回数据`）。  

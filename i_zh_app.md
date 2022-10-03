@@ -113,9 +113,24 @@
 `configure(serverType: string, cb: () => void): void`
 * 配置服务器执行函数
 
+### before()
+`before(filter: { "before": (cmd: number, msg: any, session: Session, cb: (hasError?: boolean) => void) => void }): void`
+* 消息处理前的一些前置工作
+
+### after()
+`after(filter: { "after": (cmd: number, msg: any, session: Session, cb: () => void) => void }): void`
+* 消息处理后的一些后置工作
+
+### globalBefore()
+`globalBefore(filter: { "before": (info: { cmd: number, msg: Buffer }, session: Session, cb: (hasError?: boolean) => void) => void }): void`
+* 消息刚达到网关服时的一些处理
+
 ### on()
-`on(event: "onAddServer" | "onRemoveServer", cb: (serverInfo: ServerInfo) => void): void`
-* 监听事件（添加服务器，移除服务器）
+`on(event: "onAddServer" | "onRemoveServer", cb: (serverInfo: ServerInfo) => void): void`  
+* 监听事件（添加服务器，移除服务器）  
+`on(event: "onStartAll", cb: () => void): void`   
+* 监听事件（服务器全部启动成功）   
+
 
 #### 服务器信息
 ``` js
