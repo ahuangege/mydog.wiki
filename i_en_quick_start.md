@@ -84,13 +84,13 @@ app.route("chat", function (session: Session) {
 ### Rpc Call
 ##### 一、callback form
 ```js
-this.app.rpc("connector-server-1").connector.main.test(msg, (err:rpcErr, res) => {
+this.app.rpc("connector-server-1").connector.main.test(msg, (err: boolean, res) => {
 
 });
 ```
 Notice:  
 1. The message encoded by rpc is json. But when the last parameter is Buffer, the Buffer does not need to be encoded and forwarded directly, and the same is true for callbacks.
-2. If a callback function is passed in, the message receiver needs to call the callback, otherwise it will trigger a timeout. The first parameter of the callback function is of type bool, indicating that no is a timeout error. 
+2. If a callback function is passed in, the message receiver needs to call the callback, otherwise it will trigger a timeout. The first parameter of the callback function is of type bool, indicating that if it is a timeout error. 
 
 
 ##### 二、await form
