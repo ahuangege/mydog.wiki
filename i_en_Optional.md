@@ -34,9 +34,13 @@ interface I_rpcConfig {
      */
     "noRpcMatrix"?: { [serverType: string]: string[] }
     /**
-     * RPC message cache length (default: 5000)
+     * Rpc message cache count. The default is 5000.
      */
-    "msgCacheLength"?: number,
+    "rpcMsgCacheCount"?: number,
+    /**
+     * message cache max length when interval is on. The default is +Infinity.
+     */
+    "intervalCacheLen"?: number,
 }
 ```
 

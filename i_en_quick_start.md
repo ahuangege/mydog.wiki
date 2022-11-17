@@ -82,27 +82,42 @@ app.route("chat", function (session: Session) {
 ```  
 
 ### Rpc Call
-##### 一、callback form
+##### 1、callback form <!-- {docsify-ignore} -->  
 ```js
 this.app.rpc("connector-server-1").connector.main.test(msg, (err: boolean, res) => {
 
 });
 ```
 Notice:  
-1. The message encoded by rpc is json. But when the last parameter is Buffer, the Buffer does not need to be encoded and forwarded directly, and the same is true for callbacks.
-2. If a callback function is passed in, the message receiver needs to call the callback, otherwise it will trigger a timeout. The first parameter of the callback function is of type bool, indicating that if it is a timeout error. 
+1. When the last argument is a function, it is called as a callback.  
+2.The message receiver needs to call the callback, otherwise it will trigger a timeout. The first parameter of the callback function is of type bool, indicating that no is a timeout error. 
 
 
-##### 二、await form
+##### 2、await form  <!-- {docsify-ignore} -->  
 ```js
-let res = await this.app.rpcAwait("connector-server-1").connector.main.test(msg);
+let res = await this.app.rpc("connector-server-1").connector.main.test(msg);
 ```
 Notice:  
-1. The message code called by rpcAwait is json. But when the last parameter of the caller is Buffer, the Buffer does not need to be encoded and forwarded directly. When the callee returns data, if the type is Buffer, or the type is an array and the last element is Buffer, the Buffer does not need to be encoded.
-2. rpcAwait is called. If there is an timeout error, the returned data is `undefined`.
+1. When the last argument is not a function, it is called as await.  
+2. If there is an timeout error, the returned data is `undefined`.   
 
-##### 三、others 
-1. `connector-server-1` is the id of the server that receives the message. When it is `*`, it is sent to all connector servers (`Note: no data will be returned at this time`).  
+```js
+this.app.rpc("connector-server-1", true).connector.main.test(msg);
+```
+`true` represents a notification message
+
+
+##### 3、Sent to all servers of a type  <!-- {docsify-ignore} -->  
+```js
+this.app.rpc("*").connector.main.test(msg);
+```
+Notice:  
+1. `*` indicates all servers of this type. In this case, they are notification messages, that is, they are not bound by one or two. 
+
+
+
+##### 4、others   <!-- {docsify-ignore} -->   
+1. The message of the rpc call is encoded as json.  
 2. There is a complete code prompt for rpc call, just fill in the declaration file, you can refer to the project code, as follows:   
 
 ```js

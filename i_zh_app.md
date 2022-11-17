@@ -49,13 +49,8 @@
 * 启动服务器
 
 ### rpc()
-`rpc(serverId: string): Rpc`
-* rpc调用，回调形式
-
-### rpcAwait()
-`rpcAwait(serverId: string, notify?: boolean): Rpc`
-* rpc调用，await形式
-* notify表示是否是通知类消息 （默认false）
+`rpc(serverId: string, notify?: boolean): Rpc`
+* rpc调用
 
 ### setConfig()
 `setConfig(key: string, value: any): void`
@@ -128,6 +123,7 @@
 ### on()
 `on(event: "onAddServer" | "onRemoveServer", cb: (serverInfo: ServerInfo) => void): void`  
 * 监听事件（添加服务器，移除服务器）  
+
 `on(event: "onStartAll", cb: () => void): void`   
 * 监听事件（服务器全部启动成功）   
 

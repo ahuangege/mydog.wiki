@@ -49,13 +49,8 @@
 * Start the server
 
 ### rpc()
-`rpc(serverId: string): Rpc`
-* rpc call, callback form
-
-### rpcAwait()
-`rpcAwait(serverId: string, notify?: boolean): Rpc`
-* rpc call，await form
-* notify indicates whether it is a notification message （default false）
+`rpc(serverId: string, notify?: boolean): Rpc`
+* rpc call
 
 ### setConfig()
 `setConfig(key: string, value: any): void`

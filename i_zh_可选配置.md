@@ -36,7 +36,11 @@ interface I_rpcConfig {
     /**
      * rpc 消息缓存长度（默认 5000）
      */
-    "msgCacheLength"?: number,
+    "rpcMsgCacheCount"?: number,
+    /**
+     * 当开启 interval 时，为防止单次Buffer申请过大，可配置此值作为立即发送的阈值（默认 +Infinity）
+     */
+    "intervalCacheLen"?: number,
 }
 ```
 
