@@ -81,44 +81,16 @@ app.route("chat", function (session: Session) {
 });
 ```  
 
-### Rpc Call
-##### 1、callback form <!-- {docsify-ignore} -->  
-```js
-this.app.rpc("connector-server-1").connector.main.test(msg, (err: boolean, res) => {
+### Rpc Call  
 
-});
-```
-Notice:  
-1. When the last argument is a function, it is called as a callback.  
-2.The message receiver needs to call the callback, otherwise it will trigger a timeout. The first parameter of the callback function is of type bool, indicating that no is a timeout error. 
-
-
-##### 2、await form  <!-- {docsify-ignore} -->  
-```js
-let res = await this.app.rpc("connector-server-1").connector.main.test(msg);
-```
-Notice:  
-1. When the last argument is not a function, it is called as await.  
-2. If there is an timeout error, the returned data is `undefined`.   
 
 ```js
-this.app.rpc("connector-server-1", true).connector.main.test(msg);
+let res = await this.app.rpc("connector-server-1", false).connector.main.test(msg);
 ```
-`true` represents a notification message
-
-
-##### 3、Sent to all servers of a type  <!-- {docsify-ignore} -->  
-```js
-this.app.rpc("*").connector.main.test(msg);
-```
-Notice:  
-1. `*` indicates all servers of this type. In this case, they are notification messages, that is, they are not bound by one or two. 
-
-
-
-##### 4、others   <!-- {docsify-ignore} -->   
-1. The message of the rpc call is encoded as json.  
-2. There is a complete code prompt for rpc call, just fill in the declaration file, you can refer to the project code, as follows:   
+1. `connector-server-1` represents the server be rpc called. `false` means the message receiver needs to response, otherwise it will trigger a timeout.`connector` means the serverType, `main` means the filename, `test` means the method.  
+2. If `connector-server-1` is `*`, then all `connector` serverType  will be called. At this point, the called party cannot return a message.  
+3. The message of the rpc call is encoded as `json`.  
+4. There is a complete code prompt for rpc call, just fill in the declaration file, you can refer to the project code, as follows:   
 
 ```js
     declare global {

@@ -86,41 +86,13 @@ app.route("chat", function (session: Session) {
 
 ### rpc调用
 
-##### 一、回调形式 <!-- {docsify-ignore} -->
 ```js
-this.app.rpc("connector-server-1").connector.main.test(msg, (err: boolean, res) => {
-
-});
+let res = await this.app.rpc("connector-server-1", false).connector.main.test(msg);
 ```
-注意：    
-1、最后一个参数类型为函数时，则为回调形式调用。   
-2、消息接收处需要调用回调，否则会触发超时，且回调函数第一个参数类型为`bool`，表示是否超时了。
-
-
-##### 二、await形式  <!-- {docsify-ignore} -->
-```js
-let res = await this.app.rpc("connector-server-1").connector.main.test(msg);
-```
-注意：  
-1、最后一个参数类型不是函数时，则为`await`形式调用。      
-2、如果超时错误，则返回的数据是`undefined`。 
-
-```js
-this.app.rpc("connector-server-1", true).connector.main.test(msg);
-```
-`true` 表示为通知类消息
-
-
-##### 三、发送给某类型的所有服务器 <!-- {docsify-ignore} -->
-```js
-this.app.rpc("*").connector.main.test(msg);
-```
-注意：  
-1、`*`即表示所有该类型服务器，此时为通知类消息，即不受一、二的约束。
-
-##### 四、其他   <!-- {docsify-ignore} -->
-1、rpc调用的消息编码为 json。  
-2、rpc调用有完整的代码提示，只需要填写声明文件，可参考项目代码，如下：  
+1、`connector-server-1` 表示被调用的服务器。`false`表示被调用处需要返回消息，否则会触发超时错误。`connector`为服务器类型，`main`为文件名，`test`为方法名。  
+2、`connector-server-1` 如果为 `*` ，则是所有 `connector`类型的服务器都会被调用，此时，被调用方无法返回消息。  
+3、rpc调用的消息编码为 `json`。    
+4、rpc调用有完整的代码提示，只需要填写声明文件，可参考项目代码，如下：    
 ``` js
 declare global {
     interface Rpc {

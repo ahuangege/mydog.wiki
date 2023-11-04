@@ -41,6 +41,10 @@ interface I_rpcConfig {
      * 当开启 interval 时，为防止单次Buffer申请过大，可配置此值作为立即发送的阈值（默认 +Infinity）
      */
     "intervalCacheLen"?: number,
+    /**
+     * rpc调用发生错误时，记录堆栈（注意：会影响性能，建议开发模式开启，生产环境关闭。默认关闭。）
+     */
+    "errStack"?: boolean,
 }
 ```
 

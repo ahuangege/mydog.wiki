@@ -41,6 +41,10 @@ interface I_rpcConfig {
      * message cache max length when interval is on. The default is +Infinity.
      */
     "intervalCacheLen"?: number,
+    /**
+     * When an rpc call fails, the stack is logged (note: performance is affected, it is recommended that development mode be on and production environment be off). Off by default.
+     */
+    "errStack"?: boolean,
 }
 ```
 
