@@ -102,7 +102,6 @@ interface I_connectorConfig {
 * `connector`前端服务器监听`clientPort`的连接服务，框架内置两种：`tcp`和`ws`（ws时，如果要使用 ssl 证书， 可以添加配置 `{"ssl": true, "cert": cert, "key": key}`）。开发者还可以自定义连接服务。
 * `clientOnCb`客户端连接成功的回调
 * `clientOffCb`客户端断开连接的回调
-* `cmdFilter`消息过滤器，在`protoDecode`后被调用。可用于防止客户端消息发送过于频繁。
 
 
 

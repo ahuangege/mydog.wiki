@@ -102,7 +102,6 @@ interface I_connectorConfig {
 * `connector`The frontend server monitors the connection service of `clientPort`. There are two built-in connection service: `tcp` and `ws`(when ws, If you want to use ssl certificate, you can add configuration `{"ssl": true, "cert": cert, "key": key}`). Developers can also customize connection services.
 * `clientOnCb`Callback for successful client connection
 * `clientOffCb`Client disconnected callback
-* `cmdFilter`The message filter is called after the `protoDecode`. Can be used to prevent the client from sending messages too frequently.
 
 
 
