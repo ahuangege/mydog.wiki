@@ -42,10 +42,6 @@
 `close(): void`
 * 关闭连接`（前端服调用）`
 
-### apply()
-`apply(): void`
-* 将后端session同步到前端`（后端服调用）`
-
 ### getIp()
 `getIp(): string`
 * 获取ip`（前端服调用）`

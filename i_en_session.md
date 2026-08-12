@@ -42,10 +42,6 @@
 `close(): void`
 * Close connection `(frontend server call)`
 
-### apply()
-`apply(): void`
-* Synchronize the backend session to the frontend `(backend server call)`
-
 ### getIp()
 `getIp(): string`
 * Get ip` (frontend server call)`

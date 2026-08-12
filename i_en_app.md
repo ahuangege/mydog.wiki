@@ -109,23 +109,26 @@
 * Configure server execution function
 
 ### before()
-`before(filter: { "before": (cmd: number, msg: any, session: Session, cb: (hasError?: boolean) => void) => void }): void`
+`before(filter: { "before": (cmd: number, msg: any, session: Session) => Promise<boolean> }): void`
 * Some front work before message processing
 
 ### after()
-`after(filter: { "after": (cmd: number, msg: any, session: Session, cb: () => void) => void }): void`
+`after(filter: { "after": (cmd: number, msg: any, session: Session) => Promise<boolean> }): void`
 * Some post work after message processing
 
 ### globalBefore()
-`globalBefore(filter: { "before": (info: { cmd: number, msg: Buffer }, session: Session, cb: (hasError?: boolean) => void) => void }): void`
+`globalBefore(filter: { "globalBefore": (info: { cmd: number, msg: Buffer }, session: Session) => Promise<boolean> }): void`
 * Some processing of the message when it first reaches the gateway server
 
+### addServer()
 
-### on()
-`on(event: "onAddServer" | "onRemoveServer", cb: (serverInfo: ServerInfo) => void): void`
-* Monitor events (add server, remove server)  
-`on(event: "onStartAll", cb: () => void): void`
-* Monitor events (All servers are successfully started)
+`addServer(info: ServerInfo): void`
+
+- Add or update server information. When there is its own service discovery mechanism, this interface can be used to register the server within the framework.
+
+`removeServer(sid: string): void`
+
+- Remove the server. When it has its own service discovery mechanism, this interface can be used for deregistration.
 
 ### server information
 ``` js

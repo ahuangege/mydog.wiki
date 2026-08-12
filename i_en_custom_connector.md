@@ -41,9 +41,9 @@ export interface I_clientSocket {
     remoteAddress: string;
 
     /**
-     * send messages
+     * Send the message (note that msg and msg2 together constitute a complete package)
      */
-    send(msg: Buffer): void;
+    send(msg: Buffer, msg2?: Buffer): void;
 
     /**
      * close

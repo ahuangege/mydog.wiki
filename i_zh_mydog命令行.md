@@ -8,7 +8,6 @@
 5. `mydog remove`  关闭部分服务器
 6. `mydog removeT`  关闭部分服务器类型
 7. `mydog cmd`  根据route.ts生成对应消息号文件
-8. `mydog send`  发送消息给mydog框架
 
 ### mydog &nbsp; start
 ```
@@ -53,10 +52,3 @@ mydog cmd [ts cs ...]
 在项目`src`目录执行该命令，会根据`config/sys/route.ts`文件生成对应消息文件：
 1. `config/cmd.ts`服务器使用。服务器给客户端主动发消息时，使用此文件中的消息号。
 2. 在`src/mydog_cli.js`文件中提供函数`mydog_cmd`，会接收到`mydog cmd`的消息，开发者可根据参数生成自己需要的客户端提示文件。
-
-### mydog &nbsp; send  
-```
-mydog send [argv0 argv1 ...]
-```
-1. 可简单的向服务器发送消息。
-2. 在`src/mydog_cli.js`文件中提供函数`mydog_send`，会接收到`mydog send`的回调消息，开发者可根据参数做出相应操作。
