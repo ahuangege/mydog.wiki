@@ -97,8 +97,7 @@ interface I_rpcConfig {
 - `timeout` is the timeout period when rpc is called.
 - `interval` is the frequency of sending socket messages between servers, which can be configured for the server type.
 - `noRpcMatrix` a socket connection will be established between every two servers by default. When there is no need to communicate between the two server types, this configuration can prevent the connection from being established.
-
-* `socketPerSecond`This is the number of concurrent connections set to prevent connection storms during the service period.
+- `socketPerSecond`This is the number of concurrent connections set to prevent connection storms during the service period.
 
 ### connector configuration
 
@@ -208,9 +207,8 @@ interface I_recognizeTokenConfig {
 ```
 
 - `useMonitor`Inside mydog, the master server is used for service discovery. If you use another service discovery mechanism, you can disable this switch.
-
-* `serverToken` is the authentication key when establishing a connection between servers to prevent illegal connections.
-* `cliToken` is the authentication key when the mydog command line establishes a connection with the master server to prevent illegal connections.
+- `serverToken` is the authentication key when establishing a connection between servers to prevent illegal connections.
+- `cliToken` is the authentication key when the mydog command line establishes a connection with the master server to prevent illegal connections.
 
 ### internal log output
 
